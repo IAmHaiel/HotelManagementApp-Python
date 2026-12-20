@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Hotel Management System</title>
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== 1. MAIN MENU (PAGE_MAIN.py) ==================== -->
+    <section id="view-main" class="view active" aria-label="Main Menu">
+      <header class="title-bar title-bar-main">
+        <h1 class="title-text title-green">Hotel Management System</h1>
+      </header>
+
+      <main class="main-grid">
+        <!-- Left Photo Frame -->
+        <div class="ridge-frame photo-frame">
+          <img src="./Img/room1.jpg" alt="Hotel Room Left View" />
+        </div>
+
+        <!-- Center Navigation Frame -->
+        <nav class="ridge-frame menu-frame" aria-label="Main Navigation">
+          <h2 class="menu-title">MAIN MENU</h2>
+          <div class="menu-buttons-top">
+            <button type="button" class="tk-btn tk-btn-nav" id="btn-home">Home</button>
+            <button type="button" class="tk-btn tk-btn-nav" data-nav="registration">Registration</button>
+          </div>
+          <div class="menu-buttons-bottom">
+            <button type="button" class="tk-btn tk-btn-nav" data-nav="checkout">Check Out</button>
+            <button type="button" class="tk-btn tk-btn-nav" data-nav="manage">Manage</button>
+            <button type="button" class="tk-btn tk-btn-nav" data-nav="history">History</button>
+          </div>
+        </nav>
+
+        <!-- Right Photo Frame -->
+        <div class="ridge-frame photo-frame">
+          <img src="./Img/room3.jpg" alt="Hotel Room Right View" />
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 2. CLIENT REGISTRATION (AddBooking.py) ==================== -->
+    <section id="view-registration" class="view" aria-label="Client Registration">
+      <header class="title-bar title-bar-sub">
+        <h1 class="title-text title-tan">Hotel Management System</h1>
+        <button type="button" class="tk-btn tk-btn-back" data-nav="main">Main Menu</button>
+      </header>
+
+      <main class="ridge-frame subpage-dataframe">
+        <fieldset class="tk-labelframe">
+          <legend>CLIENT REGISTRATION</legend>
+
+          <form id="registration-form" class="reg-grid" novalidate>
+            <!-- Column 1 & 2: Guest Text Inputs -->
+            <div class="reg-col">
+              <div class="form-row">
+                <label for="reg-name">Name:</label>
+                <input type="text" id="reg-name" class="tk-entry" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <label for="reg-mobile">Mobile No.</label>
+                <input type="text" id="reg-mobile" class="tk-entry" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <label for="reg-address">Address:</label>
+                <input type="text" id="reg-address" class="tk-entry" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <label for="reg-id">ID Proof:</label>
+                <input type="text" id="reg-id" class="tk-entry" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <label for="reg-price">Price:</label>
+                <input type="text" id="reg-price" class="tk-entry" autocomplete="off" />
+              </div>
+            </div>
+
+            <!-- Column 3 & 4: Comboboxes -->
+            <div class="reg-col">
+              <div class="form-row">
+                <label for="reg-nationality">Nationality:</label>
+                <select id="reg-nationality" class="tk-combobox">
+                  <option value="Filipino">Filipino</option>
+                  <option value="American">American</option>
+                  <option value="Japanese">Japanese</option>
+                  <option value="Korean">Korean</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="reg-gender">Gender:</label>
+                <select id="reg-gender" class="tk-combobox">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="reg-bed">Bed Type:</label>
+                <select id="reg-bed" class="tk-combobox">
+                  <option value="Queen">Queen</option>
+                  <option value="King">King</option>
+                  <option value="Suite">Suite</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="reg-room-type">Room Type:</label>
+                <select id="reg-room-type" class="tk-combobox">
+                  <option value="Single Room">Single Room</option>
+                  <option value="Double Room">Double Room</option>
+                  <option value="Triple Room">Triple Room</option>
+                  <option value="Suite">Suite</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="reg-room-no">Room No.:</label>
+                <select id="reg-room-no" class="tk-combobox">
+                  <option value="101">101</option>
+                  <option value="102">102</option>
+                  <option value="1001">1001</option>
+                  <option value="1002">1002</option>
+                  <option value="1003">1003</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Column 5 & 6: Dates, Times & BOOK Button -->
+            <div class="reg-col">
+              <div class="form-row">
+                <label for="reg-checkin-date">Check-in Date:</label>
+                <input type="date" id="reg-checkin-date" class="tk-date" />
+              </div>
+              <div class="form-row">
+                <label for="reg-checkin-hour">Check-in Time:</label>
+                <div class="time-group">
+                  <select id="reg-checkin-hour" class="tk-time-select" aria-label="Check-in Hour"></select>
+                  <select id="reg-checkin-minute" class="tk-time-select" aria-label="Check-in Minute"></select>
+                  <select id="reg-checkin-ampm" class="tk-time-select" aria-label="Check-in AM or PM">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="reg-checkout-date">Check-out Date:</label>
+                <input type="date" id="reg-checkout-date" class="tk-date" />
+              </div>
+              <div class="form-row">
+                <label for="reg-checkout-hour">Check-out Time:</label>
+                <div class="time-group">
+                  <select id="reg-checkout-hour" class="tk-time-select" aria-label="Check-out Hour"></select>
+                  <select id="reg-checkout-minute" class="tk-time-select" aria-label="Check-out Minute"></select>
+                  <select id="reg-checkout-ampm" class="tk-time-select" aria-label="Check-out AM or PM">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row form-row-submit">
+                <span></span>
+                <button type="submit" class="tk-btn tk-btn-green tk-btn-book">BOOK</button>
+              </div>
+            </div>
+          </form>
+        </fieldset>
+      </main>
+    </section>
+
+    <!-- ==================== 3. CHECK OUT (CheckOut_Page.py) ==================== -->
+    <section id="view-checkout" class="view" aria-label="Check Out">
+      <header class="title-bar title-bar-sub">
+        <h1 class="title-text title-tan">Hotel Management System</h1>
+        <button type="button" class="tk-btn tk-btn-back" data-nav="main">Main Menu</button>
+      </header>
+
+      <main class="ridge-frame subpage-dataframe">
+        <fieldset class="tk-labelframe tk-labelframe-table">
+          <legend>Check Out</legend>
+
+          <div class="toolbar checkout-toolbar">
+            <input type="text" id="co-name" class="tk-entry tk-entry-center" placeholder="Name" aria-label="Guest Name" />
+            <input type="text" id="co-room" class="tk-entry tk-entry-center" placeholder="Room No." aria-label="Room No." />
+            <input type="text" id="co-date" class="tk-entry tk-entry-center" placeholder="Check-out Date" aria-label="Check-out Date" />
+            <input type="text" id="co-time" class="tk-entry tk-entry-center" placeholder="Check-out Time" aria-label="Check-out Time" />
+            <button type="button" id="btn-confirm-checkout" class="tk-btn tk-btn-green tk-btn-action">Check Out</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="tk-treeview" id="checkout-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile No.</th>
+                  <th>Address</th>
+                  <th>ID Proof</th>
+                  <th>Price</th>
+                  <th>Nationality</th>
+                  <th>Gender</th>
+                  <th>Bed Type</th>
+                  <th>Room Type</th>
+                  <th>Room No.</th>
+                  <th>Check-in Date</th>
+                  <th>Check-out Date</th>
+                  <th>Check-in Time</th>
+                  <th>Check-out Time</th>
+                </tr>
+              </thead>
+              <tbody id="checkout-tbody"></tbody>
+            </table>
+          </div>
+        </fieldset>
+      </main>
+    </section>
+
+    <!-- ==================== 4. MANAGE (Manage_Page.py) ==================== -->
+    <section id="view-manage" class="view" aria-label="Manage">
+      <header class="title-bar title-bar-sub">
+        <h1 class="title-text title-tan">Hotel Management System</h1>
+        <button type="button" class="tk-btn tk-btn-back" data-nav="main">Main Menu</button>
+      </header>
+
+      <main class="ridge-frame subpage-dataframe">
+        <fieldset class="tk-labelframe tk-labelframe-table">
+          <legend>Manage</legend>
+
+          <div class="toolbar manage-toolbar">
+            <button type="button" id="btn-manage-delete" class="tk-btn tk-btn-green tk-btn-action">Delete</button>
+            <button type="button" id="btn-manage-edit" class="tk-btn tk-btn-green tk-btn-action">Edit</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="tk-treeview" id="manage-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile No.</th>
+                  <th>Address</th>
+                  <th>ID Proof</th>
+                  <th>Price</th>
+                  <th>Nationality</th>
+                  <th>Gender</th>
+                  <th>Bed Type</th>
+                  <th>Room Type</th>
+                  <th>Room No.</th>
+                  <th>Check-in Date</th>
+                  <th>Check-out Date</th>
+                  <th>Check-in Time</th>
+                  <th>Check-out Time</th>
+                </tr>
+              </thead>
+              <tbody id="manage-tbody"></tbody>
+            </table>
+          </div>
+        </fieldset>
+      </main>
+    </section>
+
+    <!-- ==================== 5. HISTORY (HISTORY_PAGE.py) ==================== -->
+    <section id="view-history" class="view" aria-label="History">
+      <header class="title-bar title-bar-sub">
+        <h1 class="title-text title-tan">Hotel Management System</h1>
+        <button type="button" class="tk-btn tk-btn-back" data-nav="main">Main Menu</button>
+      </header>
+
+      <main class="ridge-frame subpage-dataframe">
+        <fieldset class="tk-labelframe tk-labelframe-table">
+          <legend>History</legend>
+
+          <div class="toolbar history-toolbar">
+            <span class="search-by-badge">Search By:</span>
+            <select id="history-search-by" class="tk-combobox tk-combobox-search" aria-label="Search By">
+              <option value="name">Name</option>
+              <option value="bed">Bed Type</option>
+              <option value="mobile">Mobile No.</option>
+              <option value="roomNo">Room No.</option>
+              <option value="address">Address</option>
+            </select>
+            <input type="text" id="history-search-input" class="tk-entry tk-entry-center" placeholder="Enter search term..." aria-label="Search term" />
+            <button type="button" id="btn-history-search" class="tk-btn tk-btn-green tk-btn-action">Search</button>
+            <button type="button" id="btn-history-show-all" class="tk-btn tk-btn-green tk-btn-action">Show All</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="tk-treeview" id="history-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile No.</th>
+                  <th>Address</th>
+                  <th>ID Proof</th>
+                  <th>Price</th>
+                  <th>Nationality</th>
+                  <th>Gender</th>
+                  <th>Bed Type</th>
+                  <th>Room Type</th>
+                  <th>Room No.</th>
+                  <th>Check-in Date</th>
+                  <th>Check-out Date</th>
+                  <th>Check-in Time</th>
+                  <th>Check-out Time</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </fieldset>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==================== TKINTER-STYLE MESSAGEBOX MODAL ==================== -->
+  <div id="tk-dialog-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tk-dialog-title">
+    <div class="tk-window tk-messagebox">
+      <div class="tk-window-bar">
+        <span id="tk-dialog-title">Message</span>
+        <button type="button" class="tk-window-close" id="tk-dialog-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="tk-messagebox-body">
+        <div id="tk-dialog-icon" class="tk-dialog-icon" aria-hidden="true">i</div>
+        <p id="tk-dialog-message"></p>
+      </div>
+      <div class="tk-messagebox-actions" id="tk-dialog-actions"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT INFORMATION POPUP (Manage_Page.py) ==================== -->
+  <div id="edit-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="tk-window tk-edit-window">
+      <div class="tk-window-bar">
+        <span id="edit-modal-title">Edit Information</span>
+        <button type="button" class="tk-window-close" id="edit-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-form" class="edit-form-body">
+        <div id="edit-form-fields" class="edit-fields-grid"></div>
+        <div class="edit-form-footer">
+          <button type="submit" class="tk-btn tk-btn-green tk-btn-save">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./web/app.js"></script>
+</body>
+</html>

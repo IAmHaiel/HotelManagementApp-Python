@@ -1,0 +1,663 @@
+/* ============================================================
+   Easy Hotel Management System — Tkinter-Faithful Web UI
+   Matches PAGE_MAIN.py, AddBooking.py, CheckOut_Page.py,
+   Manage_Page.py, and HISTORY_PAGE.py
+   ============================================================ */
+
+:root {
+  --tk-bg: #f0f0f0;
+  --tk-ridge-color: #d4d0c8;
+  --tk-black: #000000;
+  --tk-green: #008000;
+  --tk-tan: #d2b48c;
+  --tk-red: #ff0000;
+  --tk-white: #ffffff;
+  --tk-select-bg: #0078d7;
+  --tk-select-fg: #ffffff;
+  --tk-border-dark: #7a7a7a;
+  --tk-border-light: #ffffff;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--tk-bg);
+  color: #000000;
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+}
+
+#app-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== VIEWS ==================== */
+.view {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* ==================== TITLE BARS ==================== */
+.title-bar {
+  background-color: var(--tk-black);
+  border: 14px ridge var(--tk-ridge-color);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title-bar-main {
+  padding: 10px 16px;
+}
+
+.title-bar-sub {
+  padding: 6px 16px 12px;
+  gap: 8px;
+}
+
+.title-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.5px;
+}
+
+.title-green {
+  color: var(--tk-green);
+}
+
+.title-tan {
+  color: var(--tk-tan);
+}
+
+/* ==================== RIDGE FRAMES ==================== */
+.ridge-frame {
+  border: 14px ridge var(--tk-ridge-color);
+  background-color: var(--tk-bg);
+}
+
+/* ==================== MAIN MENU LAYOUT (PAGE_MAIN.py) ==================== */
+.main-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 290px 1fr;
+  min-height: calc(100vh - 108px);
+  background-color: var(--tk-bg);
+}
+
+.photo-frame {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  background-color: #111;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-frame {
+  background-color: var(--tk-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 14px 34px;
+}
+
+.menu-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--tk-red);
+  text-align: center;
+}
+
+.menu-buttons-top,
+.menu-buttons-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.menu-buttons-top {
+  margin-bottom: 28px;
+}
+
+/* ==================== TKINTER BUTTONS ==================== */
+.tk-btn {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  cursor: pointer;
+  border-style: outset;
+  border-width: 2px;
+  border-color: #c0c0c0 #404040 #404040 #c0c0c0;
+  transition: filter 0.08s ease;
+  user-select: none;
+}
+
+.tk-btn:hover {
+  filter: brightness(1.12);
+}
+
+.tk-btn:active {
+  border-style: inset;
+  border-color: #404040 #c0c0c0 #c0c0c0 #404040;
+}
+
+.tk-btn-nav {
+  background-color: var(--tk-black);
+  color: var(--tk-green);
+  font-size: 18px;
+  width: 210px;
+  padding: 8px 12px;
+}
+
+.tk-btn-nav:hover {
+  background-color: #111111;
+  color: #00a800;
+}
+
+.tk-btn-back {
+  background-color: var(--tk-black);
+  color: var(--tk-red);
+  font-size: 24px;
+  min-width: 260px;
+  padding: 5px 18px;
+}
+
+.tk-btn-back:hover {
+  background-color: #151515;
+}
+
+.tk-btn-green {
+  background-color: var(--tk-green);
+  color: var(--tk-white);
+  border-color: #3ca83c #004d00 #004d00 #3ca83c;
+}
+
+.tk-btn-green:active {
+  border-color: #004d00 #3ca83c #3ca83c #004d00;
+}
+
+.tk-btn-book {
+  font-size: 20px;
+  width: 185px;
+  height: 58px;
+}
+
+.tk-btn-action {
+  font-size: 16px;
+  min-width: 145px;
+  padding: 5px 14px;
+}
+
+.tk-btn-save {
+  font-size: 15px;
+  min-width: 180px;
+  padding: 7px 16px;
+}
+
+/* ==================== SUBPAGE DATAFRAME & LABELFRAME ==================== */
+.subpage-dataframe {
+  flex: 1;
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-labelframe {
+  flex: 1;
+  border: 8px ridge var(--tk-ridge-color);
+  margin: 0;
+  padding: 16px 18px 18px;
+  background-color: var(--tk-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-labelframe legend {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  padding: 0 8px;
+}
+
+.tk-labelframe-table {
+  gap: 14px;
+}
+
+/* ==================== CLIENT REGISTRATION FORM (AddBooking.py) ==================== */
+.reg-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 28px;
+  align-content: space-evenly;
+  padding: 10px 12px;
+}
+
+.reg-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-row label {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.form-row-submit {
+  margin-top: 6px;
+}
+
+.form-row-submit .tk-btn-book {
+  justify-self: end;
+}
+
+/* Tkinter Entry, Combobox, DateEntry */
+.tk-entry,
+.tk-combobox,
+.tk-date,
+.tk-time-select {
+  background-color: var(--tk-white);
+  color: #000000;
+  border: 2px inset #a0a0a0;
+  padding: 5px 8px;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.tk-entry:focus,
+.tk-combobox:focus,
+.tk-date:focus,
+.tk-time-select:focus {
+  border-color: var(--tk-select-bg);
+}
+
+.tk-entry {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tk-entry-center {
+  text-align: center;
+}
+
+.tk-combobox {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+}
+
+.tk-date {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.time-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tk-time-select {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  padding: 5px 4px;
+}
+
+/* ==================== TOOLBARS (CheckOut, Manage, History) ==================== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-toolbar .tk-entry {
+  width: 205px;
+  font-size: 16px;
+}
+
+.manage-toolbar {
+  gap: 10px;
+}
+
+.history-toolbar .tk-combobox-search {
+  width: 210px;
+  font-size: 16px;
+}
+
+.history-toolbar .tk-entry {
+  width: 230px;
+  font-size: 16px;
+}
+
+.search-by-badge {
+  background-color: var(--tk-red);
+  color: var(--tk-white);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==================== TTK TREEVIEW TABLE ==================== */
+.table-wrapper {
+  flex: 1;
+  min-height: 360px;
+  max-height: calc(100vh - 340px);
+  border: 2px ridge var(--tk-ridge-color);
+  background-color: var(--tk-white);
+  overflow: auto;
+}
+
+.tk-treeview {
+  width: 100%;
+  min-width: 1450px;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background-color: var(--tk-white);
+}
+
+.tk-treeview thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, #f9f9f9, #e4e4e4);
+  color: #000000;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border-right: 1px solid #c5c5c5;
+  border-bottom: 1px solid #a0a0a0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tk-treeview tbody tr {
+  cursor: pointer;
+  border-bottom: 1px solid #ececec;
+}
+
+.tk-treeview tbody tr:hover {
+  background-color: #e5f1fb;
+}
+
+.tk-treeview tbody tr.selected {
+  background-color: var(--tk-select-bg);
+  color: var(--tk-select-fg);
+}
+
+.tk-treeview tbody td {
+  padding: 6px 10px;
+  white-space: nowrap;
+  border-right: 1px solid #f0f0f0;
+}
+
+.tk-treeview tbody tr.empty-row td {
+  text-align: center;
+  color: #666666;
+  font-style: italic;
+  padding: 28px 10px;
+  cursor: default;
+}
+
+.tk-treeview tbody tr.empty-row:hover {
+  background-color: transparent;
+}
+
+/* ==================== TKINTER MODALS (MessageBox & Edit Popup) ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.tk-window {
+  background-color: var(--tk-bg);
+  border: 2px solid #4a4a4a;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.tk-window-bar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d0d0d0;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.tk-window-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #333333;
+  padding: 0 6px;
+}
+
+.tk-window-close:hover {
+  background-color: #e81123;
+  color: #ffffff;
+}
+
+.tk-messagebox {
+  width: 390px;
+}
+
+.tk-messagebox-body {
+  padding: 20px 22px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #ffffff;
+}
+
+.tk-dialog-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tk-dialog-icon.info {
+  background-color: #0078d7;
+  color: #ffffff;
+}
+
+.tk-dialog-icon.warning {
+  background-color: #f0ad00;
+  color: #000000;
+}
+
+.tk-dialog-icon.question {
+  background-color: #0078d7;
+  color: #ffffff;
+}
+
+.tk-messagebox-body p {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  color: #111111;
+  line-height: 1.4;
+}
+
+.tk-messagebox-actions {
+  padding: 10px 16px;
+  background-color: var(--tk-bg);
+  border-top: 1px solid #dfdfdf;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tk-dialog-btn {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  min-width: 78px;
+  padding: 5px 14px;
+  background-color: #e1e1e1;
+  border: 1px solid #adadad;
+  cursor: pointer;
+  color: #000000;
+}
+
+.tk-dialog-btn:hover {
+  background-color: #e5f1fb;
+  border-color: #0078d7;
+}
+
+.tk-dialog-btn.primary {
+  border-color: #0078d7;
+  box-shadow: inset 0 0 0 1px #0078d7;
+}
+
+/* Edit Information Popup (Manage_Page.py) */
+.tk-edit-window {
+  width: 500px;
+  max-height: 92vh;
+}
+
+.edit-form-body {
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+}
+
+.edit-fields-grid {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.edit-fields-grid label {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.edit-fields-grid input {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 4px 7px;
+  border: 2px inset #a0a0a0;
+  background-color: #ffffff;
+  width: 100%;
+}
+
+.edit-form-footer {
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* ==================== RESPONSIVE FALLBACK ==================== */
+@media (max-width: 1180px) {
+  .reg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-frame {
+    height: 240px;
+  }
+
+  .reg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 135px 1fr;
+  }
+}
